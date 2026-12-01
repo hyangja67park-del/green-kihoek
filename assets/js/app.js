@@ -365,7 +365,7 @@
       });
     }
     function spyOnScroll() {
-      var mark = window.scrollY + (header.offsetHeight || 100) + 24;
+      var mark = window.scrollY + 100;
       var active = '';
       sections.forEach(function (s) {
         if (s.offsetTop <= mark) active = s.id;

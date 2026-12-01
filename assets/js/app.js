@@ -186,36 +186,44 @@
   ------------------------------------------------------------------ */
   var steps = [
     {
-      image: 'assets/img/process-molding.webp',
-      alt: '성형을 마치고 적재된 반사경 원판',
       tag: '01 / 성형',
       title: '원판 성형',
-      desc: 'PC·아크릴 판을 곡면으로 성형해 반사경의 원판을 만듭니다. 성형의 균일도가 반사면의 왜곡을 좌우하기에, 이 단계에서 모양을 먼저 잡습니다.',
-      points: ['곡면 성형 후 치수·외관 확인', '코팅 전 원판 세척·정렬']
+      desc: 'PC·아크릴 판을 치수에 맞게 재단한 뒤, 열을 가한 프레스로 곡면을 성형합니다. 성형의 균일도가 반사면의 왜곡을 좌우하기에, 이 단계에서 모양을 먼저 잡습니다.',
+      points: ['원판 재단 후 치수·외관 확인', '열성형 프레스로 곡면 성형'],
+      images: [
+        { src: 'assets/img/process-01-cut.webp', label: '원판 재단', alt: '작업대에서 PC 판을 치수에 맞게 재단하는 원판 재단 공정' },
+        { src: 'assets/img/process-02-press.webp', label: '열성형 프레스', alt: '열성형 프레스에 원판을 걸고 곡면을 만드는 공정' }
+      ]
     },
     {
-      image: 'assets/img/process-coating.webp',
-      alt: '진공증착 설비에 반사경 원판을 거는 작업자',
       tag: '02 / 진공증착',
       title: '진공증착 코팅',
       desc: '자체 진공증착 설비 안에서 금속을 얇게 증착해 반사면을 만듭니다. 도금이 아니라 진공 상태에서 입히기 때문에 곡면 전체의 반사 품질을 고르게 잡을 수 있습니다.',
-      points: ['자체 진공증착 설비 운영', '원판을 설비에 걸어 코팅·회수']
+      points: ['자체 진공증착 설비 운영', '원판을 설비에 걸어 코팅·회수'],
+      images: [
+        { src: 'assets/img/process-07-vacuum.webp', label: '진공증착 설비', alt: '진공증착 설비의 챔버 문을 열고 원판을 거는 모습' },
+        { src: 'assets/img/process-03-mirror.webp', label: '증착 마친 거울판', alt: '진공증착을 마쳐 거울처럼 비치는 원형 반사면' }
+      ]
     },
     {
-      image: 'assets/img/process-assembly.webp',
-      alt: '아연도금 백판에 브래킷을 조립한 반사경 뒷면',
-      tag: '03 / 조립',
+      tag: '03 / 가공·조립',
       title: '브래킷·후면 조립',
-      desc: '아연도금 백판에 브래킷을 조립하고, 체결 볼트와 마감 상태를 확인합니다. 설치 각도를 맞출 수 있도록 브래킷 방향도 함께 잡습니다.',
-      points: ['아연도금 백판·브래킷 사용', '볼트 체결과 각도 확인']
+      desc: '코팅을 마친 원판은 외경을 다듬고, 아연도금 백판에 브래킷을 조립합니다. 체결 볼트와 마감 상태를 확인하고 설치 각도를 맞춰 둡니다.',
+      points: ['외경 커팅·가공', '아연도금 백판·브래킷 체결'],
+      images: [
+        { src: 'assets/img/process-04-trim.webp', label: '외경 커팅·가공', alt: '원판의 외경을 다듬는 가공 장비와 적재된 원판' },
+        { src: 'assets/img/process-05-assembly.webp', label: '뒷판·브래킷 조립', alt: '아연도금 백판에 브래킷을 볼트로 조립한 반사경 뒷면' }
+      ]
     },
     {
-      image: 'assets/img/process-shipping.webp',
-      alt: '규격이 표기된 포장 박스와 출하 대기 중인 반사경',
       tag: '04 / 출하',
       title: '검수·출하',
-      desc: '뒷판 각인과 외관, 브래킷 결속을 마지막으로 확인한 뒤 포장해 출하합니다. 박스에는 Φ600·Φ800·Φ1,000 규격을 표기합니다.',
-      points: ['각인·외관·결속 최종 검수', '규격 표기 후 포장·출하']
+      desc: '뒷판 각인과 외관, 브래킷 결속을 마지막으로 확인한 뒤 포장해 출하합니다. 박스에는 Φ500·Φ600·Φ800·Φ1,000 규격을 표기합니다.',
+      points: ['각인·외관·결속 최종 검수', '규격 표기 후 포장·출하'],
+      images: [
+        { src: 'assets/img/process-06-pack.webp', label: '박스 포장', alt: '규격이 인쇄된 포장 박스에 반사경을 넣어 포장하는 모습' },
+        { src: 'assets/img/process-shipping.webp', label: '출하 대기', alt: '규격이 표기된 포장 박스와 출하 대기 중인 반사경' }
+      ]
     }
   ];
 
@@ -227,9 +235,32 @@
   var stepDesc = d.getElementById('step-desc');
   var stepPoints = d.getElementById('step-points');
 
+  var stepThumbs = d.getElementById('step-thumbs');
+  var currentStep = 0;
+
+  function setStepImage(img) {
+    if (!img) return;
+    stepImg.src = img.src;
+    stepImg.alt = img.alt;
+    stepImg.style.animation = 'none';
+    void stepImg.offsetWidth;
+    stepImg.style.animation = '';
+  }
+
+  function renderThumbs(s, activeIdx) {
+    if (!stepThumbs) return;
+    if (!s.images || s.images.length < 2) { stepThumbs.innerHTML = ''; return; }
+    stepThumbs.innerHTML = s.images.map(function (img, idx) {
+      return '<button class="step-thumb' + (idx === activeIdx ? ' is-active' : '') + '" type="button" data-idx="' + idx + '" aria-label="' + img.label + ' 사진 보기" aria-pressed="' + (idx === activeIdx) + '">' +
+        '<img src="' + img.src + '" alt="" loading="lazy">' +
+      '</button>';
+    }).join('');
+  }
+
   function showStep(i) {
     var s = steps[i];
     if (!s) return;
+    currentStep = i;
     stepBtns.forEach(function (b, idx) {
       var on = idx === i;
       b.classList.toggle('is-active', on);
@@ -237,15 +268,26 @@
       b.tabIndex = on ? 0 : -1;
     });
     stepPanel.setAttribute('aria-labelledby', 'step-tab-' + i);
-    stepImg.src = s.image;
-    stepImg.alt = s.alt;
-    stepImg.style.animation = 'none';
-    void stepImg.offsetWidth;
-    stepImg.style.animation = '';
+    setStepImage(s.images[0]);
+    renderThumbs(s, 0);
     stepTag.textContent = s.tag;
     stepTitle.textContent = s.title;
     stepDesc.textContent = s.desc;
     stepPoints.innerHTML = s.points.map(function (p) { return '<li>' + p + '</li>'; }).join('');
+  }
+
+  if (stepThumbs) {
+    stepThumbs.addEventListener('click', function (e) {
+      var btn = e.target.closest('.step-thumb');
+      if (!btn) return;
+      var s = steps[currentStep];
+      var idx = parseInt(btn.getAttribute('data-idx'), 10);
+      setStepImage(s.images[idx]);
+      Array.prototype.forEach.call(stepThumbs.children, function (b, k) {
+        b.classList.toggle('is-active', k === idx);
+        b.setAttribute('aria-pressed', String(k === idx));
+      });
+    });
   }
 
   stepBtns.forEach(function (btn, i) {
@@ -258,6 +300,8 @@
       showStep(next);
     });
   });
+
+  showStep(0);
 
   /* ------------------------------------------------------------------
      Video

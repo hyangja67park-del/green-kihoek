@@ -125,6 +125,9 @@
   var modalDesc = d.getElementById('modal-desc');
   var modalSpecs = d.getElementById('modal-specs');
   var modalUses = d.getElementById('modal-uses');
+  var modalSub = d.getElementById('modal-sub');
+  var modalSubImg = d.getElementById('modal-sub-image');
+  var modalSubCap = d.getElementById('modal-sub-caption');
   var modalCloseBtn = modal.querySelector('.modal-close');
   var lastFocus = null;
 
@@ -142,6 +145,17 @@
       return '<div><dt>' + row[0] + '</dt><dd>' + row[1] + '</dd></div>';
     }).join('');
     modalUses.innerHTML = p.uses.map(function (u) { return '<li>' + u + '</li>'; }).join('');
+
+    if (modalSub && p.sub) {
+      modalSubImg.src = p.sub.src;
+      modalSubImg.alt = p.sub.alt;
+      modalSubCap.textContent = p.sub.label;
+      modalSub.hidden = false;
+    } else if (modalSub) {
+      modalSub.hidden = true;
+      modalSubImg.removeAttribute('src');
+      modalSubImg.alt = '';
+    }
 
     modal.hidden = false;
     d.body.style.overflow = 'hidden';
@@ -423,7 +437,7 @@
   ------------------------------------------------------------------ */
   if (!reduceMotion && 'IntersectionObserver' in window) {
     var revealTargets = d.querySelectorAll(
-      '.section-head, .about-figure, .fact-list, .filter-bar, .product-note, .process-layout, .process-video, .quality-figure, .q-card, .ba-block, .post-block, .checklist, .supply-copy, .supply-cta, .contact-copy, .contact-figure, .stat'
+      '.section-head, .about-figure, .fact-list, .filter-bar, .product-note, .process-layout, .process-video, .quality-figure, .q-card, .ba-block, .post-block, .case-block, .checklist, .supply-copy, .supply-cta, .contact-copy, .contact-figure, .stat'
     );
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (en) {

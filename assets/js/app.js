@@ -379,7 +379,7 @@
   ------------------------------------------------------------------ */
   if (!reduceMotion && 'IntersectionObserver' in window) {
     var revealTargets = d.querySelectorAll(
-      '.section-head, .about-figure, .fact-list, .filter-bar, .product-note, .process-layout, .process-video, .quality-figure, .q-card, .ba-block, .checklist, .supply-copy, .supply-cta, .contact-copy, .contact-figure, .stat'
+      '.section-head, .about-figure, .fact-list, .filter-bar, .product-note, .process-layout, .process-video, .quality-figure, .q-card, .ba-block, .post-block, .checklist, .supply-copy, .supply-cta, .contact-copy, .contact-figure, .stat'
     );
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (en) {

@@ -83,7 +83,6 @@
 
   if (grid) {
     grid.innerHTML = products.map(cardHTML).join('');
-
     var chips = Array.prototype.slice.call(d.querySelectorAll('.chip'));
 
     function applyFilter(cat) {
@@ -159,14 +158,12 @@
     if (lastFocus) lastFocus.focus();
   }
 
-  if (grid) {
-    grid.addEventListener('click', function (e) {
-      var btn = e.target.closest('.p-open');
-      if (!btn) return;
-      var p = products.filter(function (x) { return x.id === btn.getAttribute('data-product'); })[0];
-      if (p) openModal(p, btn);
-    });
-  }
+  d.addEventListener('click', function (e) {
+    var btn = e.target.closest('[data-product]');
+    if (!btn) return;
+    var p = products.filter(function (x) { return x.id === btn.getAttribute('data-product'); })[0];
+    if (p) openModal(p, btn);
+  });
 
   modal.addEventListener('click', function (e) {
     if (e.target.closest('[data-close]')) closeModal();

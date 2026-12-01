@@ -292,6 +292,16 @@ strong { font-weight: 700; }
   backdrop-filter: blur(16px) saturate(1.2);
   color: #fff;
   box-shadow: 0 30px 60px -30px rgba(0, 0, 0, .8);
+  transition: border-color .3s, box-shadow .3s, transform .35s var(--ease);
+}
+.hero-card:hover { border-color: rgba(255, 255, 255, .3); transform: translateY(-2px); }
+.hero-card:focus-within { outline: 2px solid var(--orange); outline-offset: 3px; }
+.hero-card-open {
+  position: absolute; inset: 0; z-index: 2;
+  border: 0; border-radius: inherit; background: none; cursor: pointer;
+}
+.hero-card-open span {
+  position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0);
 }
 .hero-card::before {
   content: ""; position: absolute; left: 24px; top: 0; width: 42px; height: 2px; background: var(--orange);
@@ -305,7 +315,8 @@ strong { font-weight: 700; }
   color: var(--green); border: 1px solid rgba(16, 185, 129, .45);
   border-radius: 4px; padding: 4px 7px;
 }
-.hero-card-arrow { color: rgba(255,255,255,.6); font-size: 16px; }
+.hero-card-arrow { color: rgba(255,255,255,.6); font-size: 16px; transition: color .25s, transform .3s var(--ease); }
+.hero-card:hover .hero-card-arrow { color: #fff; transform: translate(2px, -2px); }
 
 .scroll-cue {
   position: absolute; left: 50%; bottom: 26px; z-index: 3;

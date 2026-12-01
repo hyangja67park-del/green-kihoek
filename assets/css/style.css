@@ -826,6 +826,18 @@ strong { font-weight: 700; }
   .modal-media { min-height: 0; }
   .modal-media img { aspect-ratio: 4 / 3; height: auto; }
   .modal-content { overflow: visible; padding: 30px 26px 28px; }
+  .modal-actions {
+    position: sticky; bottom: 0; z-index: 2;
+    display: grid; grid-template-columns: 1.15fr .85fr; gap: 8px;
+    margin: 0;
+  }
+  .modal-actions .btn { height: 48px; font-size: 14px; padding: 0 10px; }
+  .modal-foot {
+    position: sticky; bottom: 0; z-index: 2;
+    margin: 24px -26px 0; padding: 10px 20px calc(10px + env(safe-area-inset-bottom));
+    background: #fff; box-shadow: 0 -10px 20px -12px rgba(15, 23, 42, .25);
+  }
+  .modal-note { margin: 8px 0 0; font-size: 10.5px; text-align: center; }
 }
 
 @media (max-width: 720px) {

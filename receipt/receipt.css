@@ -95,7 +95,7 @@ input, select, textarea { font: inherit; color: inherit; }
   line-height: 1.26; letter-spacing: -0.045em; font-weight: 800;
 }
 .hero h1 span { color: var(--orange); }
-.hero-note { margin-top: 12px; max-width: 640px; color: var(--slate); font-size: 15px; }
+.hero-note { margin-top: 12px; max-width: 640px; color: var(--slate); font-size: 15px; word-break: keep-all; }
 
 /* ---------- buttons ---------- */
 .btn {

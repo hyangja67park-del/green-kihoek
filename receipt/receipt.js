@@ -791,6 +791,15 @@
     ctx.lineWidth = 2;
     ctx.strokeRect(26, 26, W - 52, H - 52);
 
+    ctx.save();
+    ctx.translate(W / 2, H / 2 + 40);
+    ctx.rotate(-Math.PI / 7);
+    ctx.font = `800 130px ${FONT}`;
+    ctx.fillStyle = 'rgba(249, 115, 22, .07)';
+    ctx.textAlign = 'center';
+    ctx.fillText('SAMPLE', 0, 0);
+    ctx.restore();
+
     ctx.textAlign = 'center';
     ctx.fillStyle = '#0F172A';
     ctx.font = `600 24px ${FONT}`;
@@ -868,15 +877,6 @@
     ctx.font = `400 21px ${FONT}`;
     ctx.textAlign = 'center';
     ctx.fillText('본 영수증은 사용법 안내를 위해 만든 샘플입니다.', W / 2, H - 66);
-
-    ctx.save();
-    ctx.translate(W / 2, H / 2 + 40);
-    ctx.rotate(-Math.PI / 7);
-    ctx.font = `800 130px ${FONT}`;
-    ctx.fillStyle = 'rgba(249, 115, 22, .07)';
-    ctx.textAlign = 'center';
-    ctx.fillText('SAMPLE', 0, 0);
-    ctx.restore();
 
     return canvas.toDataURL('image/jpeg', 0.82);
   }

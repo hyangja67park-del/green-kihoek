@@ -364,8 +364,6 @@ input, select, textarea { font: inherit; color: inherit; }
    ========================================================================== */
 @media (max-width: 1024px) {
   .grid-main { grid-template-columns: 1fr; }
-  .col-left { order: 2; }
-  .ledger { order: 1; }
 }
 
 @media (max-width: 720px) {

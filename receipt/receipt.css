@@ -294,6 +294,13 @@ input, select, textarea { font: inherit; color: inherit; }
   appearance: none; font-size: 13px; font-weight: 600; color: var(--ink); cursor: pointer;
 }
 .list { padding: 10px 12px 6px; display: grid; gap: 8px; }
+.sample-note {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  margin: 0 12px 2px; padding: 8px 11px; border-radius: 9px;
+  background: #FFFBEB; border: 1px solid #FDE68A; color: #92400E;
+  font-size: 11.5px; line-height: 1.5;
+}
+.sample-note button { font-size: 11.5px; font-weight: 700; color: #B45309; text-decoration: underline; white-space: nowrap; flex: 0 0 auto; }
 .row {
   display: grid; grid-template-columns: 58px minmax(0, 1fr) auto; gap: 12px; align-items: center;
   padding: 10px; border: 1px solid var(--line); border-radius: 13px; background: #fff;
@@ -319,6 +326,7 @@ input, select, textarea { font: inherit; color: inherit; }
 }
 .tag.cat { background: var(--orange-soft); color: #9A3412; }
 .tag.need { background: #FEF2F2; color: #B91C1C; }
+.tag.sample { background: #FEF3C7; color: #92400E; }
 .row-memo { margin-top: 3px; font-size: 11.5px; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .row-actions { display: flex; flex-direction: column; gap: 5px; }
 .row-actions button {
@@ -394,6 +402,7 @@ input, select, textarea { font: inherit; color: inherit; }
   .ledger-tools { width: 100%; justify-content: space-between; }
   .ledger-tools select { flex: 1; min-width: 0; }
   .list { padding: 8px 10px 4px; }
+  .sample-note { margin-inline: 10px; }
   .row { grid-template-columns: 52px minmax(0, 1fr); gap: 10px; padding: 10px; }
   .row-thumb { width: 52px; height: 66px; }
   .row-actions { grid-column: 1 / -1; flex-direction: row; justify-content: flex-end; padding-top: 2px; }

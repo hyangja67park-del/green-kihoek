@@ -11,8 +11,8 @@
   const PAYMENTS = ['법인카드', '개인카드', '현금·이체'];
   const MODEL = 'gemini-2.5-flash';
   const AI_ENDPOINT = `https://generativelanguage.googleapis.com/v1beta/models/${MODEL}:generateContent`;
-  const MAX_EDGE = 1400;
-  const JPEG_QUALITY = 0.78;
+  const MAX_EDGE = 1200;
+  const JPEG_QUALITY = 0.75;
 
   const AI_PROMPT = [
     '당신은 한국 세무·경비 정리를 돕는 영수증 판독기입니다.',
@@ -241,6 +241,7 @@
 
   function rowHTML(e) {
     const need = !e.vendor || !e.total;
+    const isSample = String(e.id).startsWith('sample-');
     return `<article class="row${e.id === editingId ? ' is-editing' : ''}" data-id="${esc(e.id)}">
       <div class="row-thumb">${e.photo ? `<img src="${e.photo}" alt="" loading="lazy">` : '사진 없음'}</div>
       <div class="row-main">
@@ -252,6 +253,7 @@
           <span>${esc(e.date)}</span><span class="dot" aria-hidden="true"></span>
           <span class="tag cat">${esc(e.category)}</span>
           <span class="tag">${esc(e.payment)}</span>
+          ${isSample ? '<span class="tag sample">샘플</span>' : ''}
           ${need ? '<span class="tag need">입력 필요</span>' : ''}
           <span>부가세 ${fmt(e.vat)}원</span>
         </div>
@@ -270,6 +272,8 @@
     const empty = $('#empty-state');
     list.innerHTML = rows.map(rowHTML).join('');
     empty.hidden = rows.length > 0;
+    const sampleCount = entries.filter((e) => String(e.id).startsWith('sample-')).length;
+    $('#sample-note').hidden = sampleCount === 0;
     if (!rows.length) {
       const btn = $('#btn-empty-samples');
       if (entries.length) {
@@ -882,8 +886,7 @@
   }
 
   function loadSamples() {
-    entries = entries.filter((e) => !String(e.id).startsWith('sample-'));
-    SAMPLES.forEach((s, i) => {
+    entries = entries.filter((e) => !String(e.id).startsWith('sample-'));    SAMPLES.forEach((s, i) => {
       entries.unshift({
         id: s.id,
         date: s.date,
@@ -903,6 +906,17 @@
     if (month && !entries.some((e) => monthOf(e.date) === month)) month = '';
     render();
     toast('샘플 3건을 불러왔습니다. 12월 2건 · 11월 1건(전체 보기)');
+  }
+
+  function clearSamples() {
+    const count = entries.filter((e) => String(e.id).startsWith('sample-')).length;
+    if (!count) return;
+    if (!window.confirm(`샘플 ${count}건을 지울까요?\n직접 입력한 장부는 그대로 남습니다.`)) return;
+    entries = entries.filter((e) => !String(e.id).startsWith('sample-'));
+    if (editingId && !entries.some((e) => e.id === editingId)) openEditor(null);
+    persist();
+    render();
+    toast('샘플 데이터를 지웠습니다.');
   }
 
   /* ---------- CSV ---------- */
@@ -1149,6 +1163,7 @@
     });
 
     $('#btn-samples').addEventListener('click', loadSamples);
+    $('#btn-clear-samples').addEventListener('click', clearSamples);
     $('#btn-empty-samples').addEventListener('click', (e) => {
       if (e.currentTarget.dataset.action === 'all') {
         month = '';

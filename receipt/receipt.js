@@ -9,7 +9,7 @@
   const LS_SETTINGS = 'green.receipt.settings.v1';
   const CATEGORIES = ['원자재·부자재', '택배·물류비', '차량·유류비', '식대·접대비', '소모품·공구', '기타'];
   const PAYMENTS = ['법인카드', '개인카드', '현금·이체'];
-  const MODEL = 'gemini-2.5-flash';
+  const MODEL = 'gemini-3.5-flash-lite';
   const AI_ENDPOINT = `https://generativelanguage.googleapis.com/v1beta/models/${MODEL}:generateContent`;
   const MAX_EDGE = 1200;
   const JPEG_QUALITY = 0.75;

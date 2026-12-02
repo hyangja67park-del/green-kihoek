@@ -45,8 +45,8 @@ window.PRODUCTS = [
   },
   {
     id: 'site',
-    cat: 'special',
-    catLabel: '사각·특수형',
+    cat: 'outdoor',
+    catLabel: '실외 도로반사경',
     code: 'PARKING',
     name: '실외 주차장 반사경(300,400,500,600mm)',
     image: 'assets/img/product-parking.webp',

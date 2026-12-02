@@ -11,21 +11,21 @@
   const PAYMENTS = ['법인카드', '개인카드', '현금·이체'];
   const MODEL = 'gemini-3.5-flash-lite';
   const AI_ENDPOINT = `https://generativelanguage.googleapis.com/v1beta/models/${MODEL}:generateContent`;
-  const MAX_EDGE = 1200;
-  const JPEG_QUALITY = 0.75;
+  const MAX_EDGE = 1800;
+  const JPEG_QUALITY = 0.84;
 
   const AI_PROMPT = [
     '당신은 한국 세무·경비 정리를 돕는 영수증 판독기입니다.',
-    '이미지에서 아래 항목을 읽어 JSON으로만 답하세요.',
-    '- date: 거래일 YYYY-MM-DD. 연도가 없으면 2026년으로 해석.',
-    '- vendor: 상호(가게·거래처 이름). 영수증 상단의 상호를 우선.',
-    '- total: 결제 총액(부가세 포함, 숫자만).',
+    '이미지가 회전돼 있거나 길거나 흐려도 최대한 끝까지 읽어 JSON으로만 답하세요.',
+    '- date: 거래일 YYYY-MM-DD. 연도가 없으면 2026년으로 해석. 안 보이면 빈 문자열.',
+    '- vendor: 상호(가게·거래처 이름). 영수증 상단·사업자명·가맹점명을 우선. 안 보이면 빈 문자열.',
+    '- total: 결제 총액(합계/승인금액/결제금액, 부가세 포함 숫자만). 안 보이면 0.',
     '- supply: 공급가액(숫자). 표시가 없으면 total을 1.1로 나눈 값의 반올림.',
     '- vat: 부가세(숫자). 표시가 없으면 total - supply.',
     '- category: 다음 중 하나 [원자재·부자재, 택배·물류비, 차량·유류비, 식대·접대비, 소모품·공구, 기타].',
     '- payment: 다음 중 하나 [법인카드, 개인카드, 현금·이체]. 카드 종류가 보이면 해당 카드, 현금영수증·이체는 현금·이체.',
     '- memo: 품목 요약 30자 이내. 없으면 빈 문자열.',
-    '확실하지 않은 값은 빈 문자열 또는 0으로 두고 추측하지 마세요.'
+    '확실하지 않은 값만 빈 문자열 또는 0으로 두세요.'
   ].join('\n');
 
   const AI_SCHEMA = {
@@ -39,8 +39,7 @@
       category: { type: 'STRING', enum: CATEGORIES },
       payment: { type: 'STRING', enum: PAYMENTS },
       memo: { type: 'STRING' }
-    },
-    required: ['date', 'vendor', 'total']
+    }
   };
 
   const $ = (sel, root = document) => root.querySelector(sel);
@@ -607,7 +606,7 @@
 
   /* ---------- Gemini ---------- */
 
-  async function analyzeReceipt(dataUrl) {
+  async function analyzeReceipt(dataUrl, attempt = 0) {
     const base64 = String(dataUrl).split(',')[1];
     if (!base64) throw new Error('사진 데이터가 없습니다.');
     const body = {
@@ -630,6 +629,11 @@
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(body)
     });
+
+    if (res.status === 429 && attempt < 2) {
+      await new Promise((r) => setTimeout(r, 1500 * (attempt + 1)));
+      return analyzeReceipt(dataUrl, attempt + 1);
+    }
 
     if (!res.ok) {
       let detail = '';

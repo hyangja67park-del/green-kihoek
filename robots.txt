@@ -1,4 +1,6 @@
 User-agent: *
 Allow: /
+Disallow: /green-kihoek/receipt/
+Disallow: /receipt/
 
 Sitemap: https://hyangja67park-del.github.io/green-kihoek/sitemap.xml

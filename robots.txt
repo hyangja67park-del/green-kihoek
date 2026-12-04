@@ -1,2 +1,4 @@
 User-agent: *
 Allow: /
+
+Sitemap: https://hyangja67park-del.github.io/green-kihoek/sitemap.xml

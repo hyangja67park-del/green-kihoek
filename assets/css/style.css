@@ -930,7 +930,7 @@ strong { font-weight: 700; }
   .supply-grid { grid-template-columns: 1fr; }
   .contact-grid { grid-template-columns: 1fr; }
   .contact-figure { order: -1; }
-  .contact-figure img { aspect-ratio: 16 / 9; }
+  .contact-figure img { aspect-ratio: 4 / 3; }
   .site-footer { padding-bottom: 80px; }
   body { padding-bottom: 76px; }
   .mobile-bar { display: grid; }

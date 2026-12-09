@@ -437,7 +437,7 @@
   ------------------------------------------------------------------ */
   if (!reduceMotion && 'IntersectionObserver' in window) {
     var revealTargets = d.querySelectorAll(
-      '.section-head, .about-figure, .fact-list, .filter-bar, .product-note, .process-layout, .process-video, .quality-figure, .q-card, .ba-block, .post-block, .case-block, .checklist, .supply-copy, .supply-cta, .contact-copy, .contact-figure, .stat'
+      '.section-head, .about-figure, .fact-list, .filter-bar, .product-note, .process-layout, .process-video, .quality-figure, .q-card, .ba-block, .post-block, .case-block, .checklist, .supply-copy, .supply-cta, .contact-copy, .contact-figure, .stat, .concern-card, .concern-foot'
     );
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (en) {

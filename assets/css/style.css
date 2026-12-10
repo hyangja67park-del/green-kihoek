@@ -872,9 +872,10 @@ strong { font-weight: 700; }
   background-color: rgba(255, 255, 255, .96);
   backdrop-filter: blur(14px);
   transform: translateY(110%);
-  transition: transform .4s var(--ease);
+  visibility: hidden;
+  transition: transform .4s var(--ease), visibility .4s var(--ease);
 }
-.mobile-bar.is-visible { transform: none; }
+.mobile-bar.is-visible { transform: none; visibility: visible; }
 .mobile-bar a { display: flex; align-items: center; justify-content: center; gap: 9px; height: 52px; border-radius: 10px; font-size: 15px; font-weight: 600; }
 .mb-call {
   background: var(--orange); border: 1px solid var(--orange); color: #fff;

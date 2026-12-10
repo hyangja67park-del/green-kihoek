@@ -526,6 +526,21 @@ strong { font-weight: 700; }
 }
 .product-note svg { width: 15px; height: 15px; flex: none; margin-top: 2px; }
 
+/* ---------- inline phone CTA (mid page) ---------- */
+.mid-cta {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+  gap: 18px 28px; margin-top: clamp(34px, 4vw, 52px);
+  padding: 26px 30px; border: 1px solid var(--line); border-radius: 14px;
+  background: linear-gradient(118deg, #FFF6EC 0%, #FFFFFF 64%);
+}
+.mid-cta-kicker { font-family: var(--mono); font-size: 11px; font-weight: 500; letter-spacing: .16em; text-transform: uppercase; color: var(--orange); }
+.mid-cta-title { margin-top: 8px; font-size: clamp(17px, 1.55vw, 20px); font-weight: 600; letter-spacing: -0.03em; line-height: 1.45; color: var(--ink); word-break: keep-all; }
+.mid-cta-title strong { font-weight: 700; }
+.mid-cta-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.mid-cta-actions .btn { height: 50px; padding: 0 22px; font-size: 15px; }
+.mid-cta-actions .btn svg { width: 17px; height: 17px; }
+.case-foot { margin-top: 22px; }
+
 .post-block {
   margin-top: clamp(48px, 6vw, 76px); padding-top: 40px; border-top: 1px solid var(--line);
 }
@@ -861,11 +876,14 @@ strong { font-weight: 700; }
 }
 .mobile-bar.is-visible { transform: none; }
 .mobile-bar a { display: flex; align-items: center; justify-content: center; gap: 9px; height: 52px; border-radius: 10px; font-size: 15px; font-weight: 600; }
-.mb-call { background: #fff; border: 1px solid #DDE3EC; color: var(--ink); }
-.mb-call svg { width: 18px; height: 18px; color: var(--orange); }
-.mb-call span { display: flex; flex-direction: column; line-height: 1.15; font-family: var(--mono); font-size: 14px; }
-.mb-call em { font-family: var(--sans); font-style: normal; font-size: 10px; font-weight: 500; color: var(--muted); }
-.mb-quote { background: var(--orange); color: #fff; }
+.mb-call {
+  background: var(--orange); border: 1px solid var(--orange); color: #fff;
+  box-shadow: 0 10px 24px -14px rgba(249, 115, 22, .95);
+}
+.mb-call svg { width: 18px; height: 18px; color: #fff; flex: none; }
+.mb-call span { display: flex; flex-direction: column; line-height: 1.2; font-family: var(--mono); font-size: 14px; }
+.mb-call em { font-family: var(--sans); font-style: normal; font-size: 10.5px; font-weight: 600; color: rgba(255,255,255,.9); letter-spacing: .005em; }
+.mb-quote { background: #fff; border: 1px solid #DDE3EC; color: var(--ink); }
 
 /* ==========================================================================
    MODAL
@@ -987,8 +1005,9 @@ strong { font-weight: 700; }
   .contact-figure { order: -1; }
   .contact-figure img { aspect-ratio: 4 / 3; }
   .site-footer { padding-bottom: 80px; }
-  body { padding-bottom: 76px; }
-  .mobile-bar { display: grid; }
+  /* fixed mobile bar is ~73px tall; reserve its height plus a gap so it never covers the footer */
+  body { padding-bottom: calc(85px + env(safe-area-inset-bottom)); }
+  .mobile-bar { display: grid; grid-template-columns: 1.3fr 1fr; }
   .modal-panel { grid-template-columns: 1fr; overflow-y: auto; }
   .modal-media { min-height: 0; }
   .modal-media img { aspect-ratio: 4 / 3; height: auto; }
@@ -1051,6 +1070,10 @@ strong { font-weight: 700; }
   .prep-list { grid-template-columns: 1fr; }
   .cta-tel { padding: 20px 20px 18px; }
   .cta-tel strong { font-size: 24px; }
+  .mid-cta { padding: 22px 20px; }
+  .mid-cta-title { font-size: 18px; line-height: 1.5; }
+  .mid-cta-actions { display: grid; grid-template-columns: 1fr; width: 100%; gap: 8px; }
+  .mid-cta-actions .btn { width: 100%; height: 50px; font-size: 15px; }
   .gallery-track { grid-auto-columns: 76%; padding-inline: 20px; }
   .addr-actions .btn { flex: 1 1 auto; }
   .contact-meta { gap: 24px; }

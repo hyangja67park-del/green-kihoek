@@ -2,7 +2,8 @@
 
 포천 소재 도로·산업 안전반사경 제조업체 **그린기획**(대표 박건)의 B2B·관공서 납품용 정적 웹사이트입니다.
 
-- 공개 주소: https://hyangja67park-del.github.io/green-kihoek/
+- 정식 공개 주소: https://green-kihoek.pages.dev/ (Cloudflare Pages Direct Upload · Production)
+- 예전 GitHub Pages 사본: https://hyangja67park-del.github.io/green-kihoek/ — 검색 중복 방지를 위해 `index.html`에 `noindex, nofollow, noarchive` 적용(열람은 가능)
 - 구성: `index.html` + `assets/css`, `assets/js`, `assets/img`, `assets/video`
 - 빌드 도구 없이 GitHub Pages(main 브랜치 / 루트)로 바로 배포됩니다.
 
